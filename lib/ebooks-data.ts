@@ -78,7 +78,7 @@ export function productToEbook(prod: Product): EbookItem {
     slug: prod.slug,
     title: prod.title,
     author: prod.creator,
-    authorBio: `${prod.creator} is a verified technical practitioner and author at SkillScale.`,
+    authorBio: `${prod.creator} is a verified technical practitioner and author at NextSkills.`,
     category: (prod.category as any) || 'Technical Guides',
     shortDescription: prod.shortDescription || prod.description,
     description: prod.description || prod.shortDescription,

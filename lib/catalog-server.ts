@@ -43,7 +43,7 @@ export async function getSellableProducts(
       id: row.id,
       slug: row.slug,
       title: row.title,
-      creator: row.creator || 'SkillScale',
+      creator: row.creator || 'NextSkills',
       priceInr,
       image: row.image || '',
       format: row.format || '',

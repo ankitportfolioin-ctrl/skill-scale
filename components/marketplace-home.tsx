@@ -154,7 +154,7 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
                   prefetch={true}
                   className="inline-flex min-h-[44px] py-2.5 px-4 sm:px-5 w-full sm:w-auto items-center justify-center rounded-xl border border-border/70 bg-background/60 text-xs sm:text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground text-center whitespace-normal break-words"
                 >
-                  <span className="whitespace-normal break-words text-center">{content?.hero?.secondaryCta || "About SkillScale"}</span>
+                  <span className="whitespace-normal break-words text-center">{content?.hero?.secondaryCta || "About NextSkills"}</span>
                 </Link>
               </div>
 
@@ -233,7 +233,7 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
               </div>
 
               <div className="mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-border flex items-center justify-between gap-2 text-xs text-muted-foreground min-w-0">
-                <span className="font-medium truncate min-w-0">Books by SkillScale</span>
+                <span className="font-medium truncate min-w-0">Books by NextSkills</span>
                 <Link
                   href="/ebooks"
                   className="font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"

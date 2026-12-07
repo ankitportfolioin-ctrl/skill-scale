@@ -101,7 +101,7 @@ export function AdminShell() {
   }
 
   const handleReset = async () => {
-    if (!window.confirm('Reset all draft and published content to the SkillScale defaults?')) return
+    if (!window.confirm('Reset all draft and published content to the NextSkills defaults?')) return
     const next = await resetCms()
     setDraft(cloneContent(defaultContent))
     await mutate(next, { revalidate: false })
@@ -129,7 +129,7 @@ export function AdminShell() {
       await mutate(next, { revalidate: false })
       flash('Content imported into the draft.')
     } catch {
-      window.alert('This file is not valid SkillScale JSON.')
+      window.alert('This file is not valid NextSkills JSON.')
     }
   }
 
@@ -144,7 +144,7 @@ export function AdminShell() {
             <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-[#1e1b4b] text-xs font-bold text-white shadow-sm shrink-0">
               <Image
                 src="/brand-logo.png"
-                alt="SkillScale Admin"
+                alt="NextSkills Admin"
                 width={36}
                 height={36}
                 className="size-full object-cover rounded-xl"

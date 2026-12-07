@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { listArticles } from '@/lib/journal'
 
 export const revalidate = 300
-export const metadata = { title: 'Blog | SkillScale', description: 'Articles from SkillScale.' }
+export const metadata = { title: 'Blog | NextSkills', description: 'Articles from NextSkills.' }
 
 export default async function BlogPage() {
   const articles = await listArticles()

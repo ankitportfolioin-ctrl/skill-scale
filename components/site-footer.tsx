@@ -82,14 +82,14 @@ export function SiteFooter() {
               <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-primary text-xs font-bold text-white shadow-sm shrink-0 border border-white/15">
                 <Image
                   src="/brand-logo.png"
-                  alt="SkillScale Logo"
+                  alt="NextSkills Logo"
                   width={36}
                   height={36}
                   className="size-full object-cover rounded-xl"
                 />
               </span>
               <span className="font-heading text-xl font-bold tracking-tight">
-                SkillScale E-Books
+                NextSkills E-Books
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/80">
@@ -191,7 +191,7 @@ export function SiteFooter() {
 
         {/* Bottom bar */}
         <div className="mt-12 border-t border-white/10 pt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-primary-foreground/70">
-          <p>© {new Date().getFullYear()} SkillScale E-Book Store. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} NextSkills E-Book Store. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/ebooks" className="hover:text-white transition">
               Browse Catalog

@@ -423,12 +423,12 @@ async function sendDeliveryEmail({
       <html>
       <head>
         <meta charset="utf-8">
-        <title>Your SkillScale Downloads</title>
+        <title>Your NextSkills Downloads</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #ffffff; color: #0f172a; margin: 0; padding: 24px;">
         <div style="max-width: 580px; margin: 0 auto;">
           <div style="border-bottom: 2px solid #059669; padding-bottom: 16px; margin-bottom: 24px;">
-            <h2 style="margin: 0; color: #059669; font-size: 20px;">SkillScale</h2>
+            <h2 style="margin: 0; color: #059669; font-size: 20px;">NextSkills</h2>
             <p style="margin: 4px 0 0 0; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">Instant DRM-Free Access</p>
           </div>
 
@@ -457,7 +457,7 @@ async function sendDeliveryEmail({
 
           <div style="margin-top: 36px; border-top: 1px solid #e2e8f0; padding-top: 16px; font-size: 11px; color: #94a3b8; text-align: center;">
             <p style="margin: 0 0 4px 0;">Order Reference: ${escapeHtml(orderId)}</p>
-            <p style="margin: 0;">SkillScale Publishing Studio &bull; DRM-Free Technical &amp; Practical Guides</p>
+            <p style="margin: 0;">NextSkills Publishing Studio &bull; DRM-Free Technical &amp; Practical Guides</p>
           </div>
         </div>
       </body>
@@ -467,7 +467,7 @@ async function sendDeliveryEmail({
     await resend.emails.send({
       from,
       to: email,
-      subject: 'Your SkillScale e-books are ready to download (DRM-free)',
+      subject: 'Your NextSkills e-books are ready to download (DRM-free)',
       html: emailHtml,
     })
   } catch (err) {

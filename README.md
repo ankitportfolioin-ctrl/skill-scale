@@ -1,4 +1,4 @@
-# SkillScale
+# NextSkills
 
 Digital-goods storefront for e-books and guides. Customers buy with Razorpay and receive
 DRM-free files through expiring signed Supabase Storage URLs.

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Admin — SkillScale',
-  description: 'Browser-local SkillScale content workspace.',
+  title: 'Admin — NextSkills',
+  description: 'Browser-local NextSkills content workspace.',
   robots: { index: false, follow: false },
 }
 

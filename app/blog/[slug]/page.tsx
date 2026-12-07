@@ -8,7 +8,7 @@ export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const a = await getArticle((await params).slug)
-  return a ? { title: `${a.title} | SkillScale`, description: a.excerpt ?? undefined } : { title: 'Blog | SkillScale' }
+  return a ? { title: `${a.title} | NextSkills`, description: a.excerpt ?? undefined } : { title: 'Blog | NextSkills' }
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {

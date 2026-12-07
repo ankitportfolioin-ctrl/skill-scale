@@ -102,7 +102,7 @@ export function CheckoutModal() {
         amount: data.amount,
         currency: data.currency || 'INR',
         order_id: data.orderId,
-        name: 'SkillScale',
+        name: 'NextSkills',
         description: 'Instant DRM-Free E-Book Access',
         prefill: { email: cleanEmail },
         theme: { color: '#059669' },

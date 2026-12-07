@@ -1,7 +1,7 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
-export const metadata = { title: 'Terms of Use | SkillScale' }
+export const metadata = { title: 'Terms of Use | NextSkills' }
 
 export default function Page() {
   return (
@@ -11,7 +11,7 @@ export default function Page() {
         <h1 className="font-heading text-3xl font-bold text-primary sm:text-4xl">Terms of Use</h1>
         <p className="mt-2 text-xs text-muted-foreground">Last updated: 22 October 2026</p>
         <div className="mt-8 space-y-4 text-sm leading-7 text-muted-foreground [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-foreground [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5">
-<p>By buying or downloading from SkillScale you agree to these terms. Contact: <a href="mailto:ankit.portfolio.in@gmail.com">ankit.portfolio.in@gmail.com</a>.</p>
+<p>By buying or downloading from NextSkills you agree to these terms. Contact: <a href="mailto:ankit.portfolio.in@gmail.com">ankit.portfolio.in@gmail.com</a>.</p>
 <h2>What you get</h2>
 <p>A digital file for your own personal use. Files have no copy protection, and we trust you not to share or resell them.</p>
 <h2>Prices and payment</h2>

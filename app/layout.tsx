@@ -18,12 +18,12 @@ const sora = Sora({
 })
 
 export const metadata: Metadata = {
-  title: 'SkillScale — Practical E-Books on AI, Careers and Freelancing',
+  title: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
   description: 'Practical DRM-free e-books on building with AI and getting paid for it. Download straight after checkout.',
   generator: 'v0.app',
   keywords: ['e-books', 'AI guides', 'job search', 'freelancing India', 'SQL', 'Excel', 'prompting', 'small business', 'DRM-free PDF'],
   openGraph: {
-    title: 'SkillScale — Practical E-Books on AI, Careers and Freelancing',
+    title: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
     description: 'Practical DRM-free e-books on building with AI and getting paid for it.',
     type: 'website',
   },

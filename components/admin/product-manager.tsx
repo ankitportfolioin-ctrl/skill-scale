@@ -52,7 +52,7 @@ function newProduct(category: string): Product {
     id,
     slug,
     title,
-    creator: 'SkillScale Studio',
+    creator: 'NextSkills',
     category,
     shortDescription: '',
     description: '',

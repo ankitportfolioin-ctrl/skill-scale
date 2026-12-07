@@ -263,7 +263,7 @@ export function AuthModal() {
           <div>
             <div className="text-left">
               <h2 id="auth-modal-title" className="font-heading text-2xl font-bold tracking-tight text-[#1e1b4b]">
-                Log In to SkillScale
+                Log In to NextSkills
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Access your DRM-free purchases, downloads, and account details.
@@ -846,7 +846,7 @@ export function AuthModal() {
                 Reset Your Password
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Choose a new, secure password for your SkillScale account.
+                Choose a new, secure password for your NextSkills account.
               </p>
             </div>
 

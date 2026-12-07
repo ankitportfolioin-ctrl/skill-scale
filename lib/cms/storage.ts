@@ -159,5 +159,5 @@ export async function publishDraft(draft?: SiteContent): Promise<CmsState> {
 export async function resetCms() { return publishDraft(cloneContent(defaultContent)) }
 export async function restoreRevision(revision: { id:string; createdAt:string; content:SiteContent } | string) { const s = await getCmsState(); const r = typeof revision === 'string' ? s.revisions.find(x => x.id === revision) : revision; return r ? saveDraft(r.content) : s }
 export function exportCmsContent(content: SiteContent) { return JSON.stringify(content, null, 2) }
-export async function importCmsContent(input: any) { let c = input; if (typeof window !== 'undefined' && input instanceof File) c = JSON.parse(await input.text()); const draft = c?.draft || c; if (!draft?.site || !draft?.products) throw new Error('Invalid SkillScale content format'); return saveDraft(draft) }
+export async function importCmsContent(input: any) { let c = input; if (typeof window !== 'undefined' && input instanceof File) c = JSON.parse(await input.text()); const draft = c?.draft || c; if (!draft?.site || !draft?.products) throw new Error('Invalid NextSkills content format'); return saveDraft(draft) }
 

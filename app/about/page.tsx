@@ -3,8 +3,8 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata = {
-  title: 'About | SkillScale',
-  description: 'SkillScale publishes practical e-books on AI tools, careers, data skills, freelancing and small business, for readers in India.',
+  title: 'About | NextSkills',
+  description: 'NextSkills publishes practical e-books on AI tools, careers, data skills, freelancing and small business, for readers in India.',
 }
 
 const series = [
@@ -20,10 +20,10 @@ export default function AboutPage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <SiteHeader />
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <h1 className="font-heading text-3xl font-bold text-primary sm:text-4xl">About SkillScale</h1>
+        <h1 className="font-heading text-3xl font-bold text-primary sm:text-4xl">About NextSkills</h1>
         <div className="mt-6 space-y-4 text-base leading-8 text-muted-foreground">
           <p>
-            SkillScale is a small independent store for practical e-books. We write short, step-by-step guides on using
+            NextSkills is a small independent store for practical e-books. We write short, step-by-step guides on using
             AI tools at work, getting a job, learning data skills, freelancing and running a small business, with
             examples from the Indian market.
           </p>

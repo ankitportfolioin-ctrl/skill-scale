@@ -143,7 +143,7 @@ export function ProductCoverImage({
           {/* Top bar: Imprint & Category */}
           <div className="relative z-10 flex items-center justify-between gap-1 text-[10px] uppercase tracking-wider font-semibold opacity-90">
             <span className="flex items-center gap-1">
-              <BookOpen className="size-3" /> SkillScale
+              <BookOpen className="size-3" /> NextSkills
             </span>
             {category && (
               <span
@@ -157,7 +157,7 @@ export function ProductCoverImage({
           {/* Center: Title & Author */}
           <div className="relative z-10 my-auto py-3">
             <h4 className="font-heading font-bold text-sm sm:text-base leading-snug line-clamp-3 text-white tracking-tight drop-shadow-sm">
-              {title || alt || 'SkillScale Edition'}
+              {title || alt || 'NextSkills Edition'}
             </h4>
             {author && (
               <p className="mt-1 text-xs text-white/70 font-medium line-clamp-1">

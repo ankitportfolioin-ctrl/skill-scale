@@ -147,11 +147,11 @@ export interface SiteContent {
 
 export const defaultContent: SiteContent = {
   site: {
-    brandName: 'SkillScale',
+    brandName: 'NextSkills',
     logoMark: 'SS',
     currency: '₹',
     searchPlaceholder: 'Search e-books, topics, authors...',
-    seoTitle: 'SkillScale — Practical E-Books on AI, Careers and Freelancing',
+    seoTitle: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
     seoDescription: 'Practical DRM-free PDF e-books on AI at work, job search, data skills, freelancing and small business, with examples for India.',
   },
   announcement: {
@@ -171,7 +171,7 @@ export const defaultContent: SiteContent = {
     description: 'Short, step-by-step e-books with examples for the Indian market. Every series has three parts, so you can start small.',
     primaryCta: 'Browse the books',
     primaryHref: '/ebooks',
-    secondaryCta: 'About SkillScale',
+    secondaryCta: 'About NextSkills',
     secondaryHref: '/about',
     picksTitle: 'Start here',
     picksRating: '',
@@ -203,7 +203,7 @@ export const defaultContent: SiteContent = {
     emptyDescription: 'Try changing your search keywords or filter selection.',
   },
   whySection: {
-    eyebrow: 'The SkillScale Difference',
+    eyebrow: 'The NextSkills Difference',
     title: 'Why Readers Choose Our Independent Imprint',
     description: 'We reject bloated 600-page textbooks filled with generic theory. Every guide delivers razor-sharp clarity and practical application.',
     cta: 'Learn Our Story',
@@ -239,7 +239,7 @@ export const defaultContent: SiteContent = {
   reviewSection: {
     eyebrow: 'Reader Testimonials',
     title: 'Loved by Technical Teams & Solo Builders',
-    description: 'See why staff engineers, tech leads, and curious creators read SkillScale publications.',
+    description: 'See why staff engineers, tech leads, and curious creators read NextSkills publications.',
   },
   reviews: [
     {
@@ -269,10 +269,10 @@ export const defaultContent: SiteContent = {
   ],
   products: [],
   footer: {
-    description: 'SkillScale is an independent digital imprint dedicated to 100% DRM-free e-books, actionable engineering manuals, and craft mastery.',
-    email: 'hello@skillscale.io',
-    supportEmail: 'support@skillscale.io',
-    copyright: '© 2025 SkillScale Media Inc. All rights reserved.',
+    description: 'NextSkills is an independent digital imprint dedicated to 100% DRM-free e-books, actionable engineering manuals, and craft mastery.',
+    email: 'ankit.portfolio.in@gmail.com',
+    supportEmail: 'ankit.portfolio.in@gmail.com',
+    copyright: '© 2025 NextSkills All rights reserved.',
     tagline: 'Crafted with precision for sovereign readers.',
     legalNote: 'DRM-free files may be copied freely onto your personal devices for personal use.',
     socialLinks: [
@@ -298,14 +298,14 @@ export const defaultContent: SiteContent = {
           { id: 'cl-5', label: 'Author Journal & Blog', href: '/blog' },
           { id: 'cl-6', label: 'About Our Imprint', href: '/about' },
           { id: 'cl-7', label: 'DRM-Free Manifesto', href: '/about#drm-free' },
-          { id: 'cl-8', label: 'Reader Support', href: 'mailto:support@skillscale.io' },
+          { id: 'cl-8', label: 'Reader Support', href: 'mailto:ankit.portfolio.in@gmail.com' },
         ],
       },
       {
         id: 'col-3',
         title: 'Publishing',
         links: [
-          { id: 'cl-9', label: 'Write for SkillScale', href: '/about#authors' },
+          { id: 'cl-9', label: 'Write for NextSkills', href: '/about#authors' },
           { id: 'cl-10', label: 'Editorial Guidelines', href: '/about' },
           { id: 'cl-11', label: 'Admin Workspace', href: '/admin' },
         ],

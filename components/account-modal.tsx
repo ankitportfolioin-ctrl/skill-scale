@@ -322,7 +322,7 @@ export function AccountModal({ isOpen, onClose, onSuccess }: AccountModalProps) 
                 <User className="size-5" />
               </span>
               <span className="text-xs font-semibold text-primary">
-                SkillScale Reader Portal
+                NextSkills Reader Portal
               </span>
             </div>
 

@@ -9,7 +9,7 @@ interface BrandLogoProps {
   alt?: string
 }
 
-export function BrandLogo({ className = '', size = 'md', alt = 'SkillScale Logo' }: BrandLogoProps) {
+export function BrandLogo({ className = '', size = 'md', alt = 'NextSkills Logo' }: BrandLogoProps) {
   let dimensionClass = 'size-9'
   let pxSize = 36
 

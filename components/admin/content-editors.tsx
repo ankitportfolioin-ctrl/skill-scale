@@ -77,7 +77,7 @@ export function HomepageEditor({ content, onChange }: Props) {
           <SectionFields title="Categories" value={content.categorySection} onChange={(categorySection) => onChange({ ...content, categorySection })} />
           <SectionFields title="Products" value={content.productSection} onChange={(productSection) => onChange({ ...content, productSection })} includeEmpty />
           <div className="rounded-xl border bg-background p-4">
-            <p className="mb-4 text-sm font-semibold">Why SkillScale</p>
+            <p className="mb-4 text-sm font-semibold">Why NextSkills</p>
             <div className="flex flex-col gap-4">
               <EditorGrid><TextInput label="Eyebrow" value={content.whySection.eyebrow} onChange={(eyebrow) => onChange({ ...content, whySection: { ...content.whySection, eyebrow } })} /><TextInput label="Title" value={content.whySection.title} onChange={(title) => onChange({ ...content, whySection: { ...content.whySection, title } })} /></EditorGrid>
               <TextArea label="Description" value={content.whySection.description} onChange={(description) => onChange({ ...content, whySection: { ...content.whySection, description } })} />

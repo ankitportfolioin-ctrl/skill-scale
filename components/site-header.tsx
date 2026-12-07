@@ -196,12 +196,12 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2 sm:gap-2.5 transition hover:opacity-90 min-w-0"
-            aria-label="SkillScale E-Books Home"
+            aria-label="NextSkills E-Books Home"
           >
             <span className="relative flex size-8 sm:size-9 items-center justify-center overflow-hidden rounded-xl bg-[#1e1b4b] text-xs font-bold text-white shadow-sm shrink-0">
               <Image
                 src="/brand-logo.png"
-                alt="SkillScale Logo"
+                alt="NextSkills Logo"
                 width={36}
                 height={36}
                 className="size-full object-cover rounded-xl"
@@ -210,7 +210,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
             </span>
             <div className="flex flex-col min-w-0">
               <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-primary leading-tight truncate">
-                SkillScale
+                NextSkills
               </span>
               <span className="text-[9px] sm:text-[10px] font-medium tracking-wide uppercase text-muted-foreground -mt-0.5 truncate">
                 E-Book Library
@@ -392,7 +392,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
                   suppressHydrationWarning
                   onClick={() => openLogin()}
                   aria-haspopup="dialog"
-                  aria-label="Log in to SkillScale"
+                  aria-label="Log in to NextSkills"
                   className="inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border border-border bg-card px-2 sm:px-3 py-1.5 text-xs font-semibold text-primary shadow-2xs transition hover:bg-muted active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <User className="size-3.5 text-primary shrink-0" />
