@@ -6,6 +6,7 @@ import { ebookToProduct, type EbookItem } from '@/lib/ebooks-data'
 import { CartDrawer, type CartLine } from '@/components/cart-drawer'
 import { CheckoutModal } from '@/components/checkout/checkout-modal'
 import { CircleCheck } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 
 export { ebookToProduct }
 
@@ -29,7 +30,8 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
-const CART_STORAGE_KEY = 'skillscale_cart_v1'
+// New key: carts saved under the old key held titles that were later unpublished.
+const CART_STORAGE_KEY = 'nextskills_cart_v2'
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([])
@@ -60,6 +62,33 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
     setLoaded(true)
   }, [])
+
+  // Drop lines whose title is no longer published and refresh prices from the live catalog,
+  // so a stale saved cart can never reach checkout with an unavailable or mispriced title.
+  useEffect(() => {
+    if (!loaded || cart.length === 0) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const ids = cart.map((line) => line.product.id)
+        const { data, error } = await supabase.from('products').select('id, price').eq('published', true).in('id', ids)
+        if (error || !data || cancelled) return
+        const live = new Map<string, number>(data.map((row: { id: string; price: number }) => [row.id, Number(row.price)]))
+        const next = cart
+          .filter((line) => live.has(line.product.id))
+          .map((line) => (live.get(line.product.id) === line.product.price
+            ? line
+            : { ...line, product: { ...line.product, price: live.get(line.product.id) as number } }))
+        const changed = next.length !== cart.length || next.some((line, i) => line !== cart[i])
+        if (changed) setCart(next)
+      } catch {
+        // keep the cart as is; the checkout API still validates every title
+      }
+    })()
+    return () => { cancelled = true }
+    // run once after the saved cart has loaded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded])
 
   // Persist cart to localStorage on updates
   useEffect(() => {
