@@ -166,7 +166,7 @@ export function AccountModal({ isOpen, onClose, onSuccess }: AccountModalProps) 
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="relative w-full max-w-lg rounded-3xl border border-border bg-background p-6 shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background p-5 shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
         <button
           id="close-account-modal-button"
           type="button"

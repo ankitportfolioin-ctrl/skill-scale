@@ -124,12 +124,12 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
               <div className="mb-4 sm:mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-background px-3 sm:px-3.5 py-1 sm:py-1.5 text-xs font-semibold text-primary shadow-sm min-w-0">
                 <Sparkles className="size-3.5 text-highlight shrink-0" />
                 <span className="truncate min-w-0">
-                  {content?.hero?.eyebrow || "Built By Engineers Who've Shipped This"}
+                  {content?.hero?.eyebrow || "Practical e-books for work in India"}
                 </span>
               </div>
 
-              <h1 className="font-heading text-2.5xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight text-primary break-words w-full max-w-full min-w-0">
-                <span>{content?.hero?.title || "That's All You Need To Start"}</span>
+              <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight text-primary break-words w-full max-w-full min-w-0">
+                <span>{content?.hero?.title || "Practical guides for working with AI."}</span>
                 {content?.hero?.accent && (
                   <span className="block text-primary/85">{content.hero.accent}</span>
                 )}
@@ -137,7 +137,7 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
 
               <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-6 sm:leading-8 text-muted-foreground break-words">
                 {content?.hero?.description ||
-                  "Skip the tutorials. Every guide here comes from someone who built the real thing — AI agents in production, design systems teams actually use, dev tools people pay for. Read it, then build the version that gets you paid."}
+                  "Short, step-by-step e-books with examples for the Indian market. Every series has three parts, so you can start small."}
               </p>
 
               <div className="mt-6 sm:mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center w-full min-w-0">
@@ -154,7 +154,7 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
                   prefetch={true}
                   className="inline-flex min-h-[44px] py-2.5 px-4 sm:px-5 w-full sm:w-auto items-center justify-center rounded-xl border border-border/70 bg-background/60 text-xs sm:text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground text-center whitespace-normal break-words"
                 >
-                  <span className="whitespace-normal break-words text-center">{content?.hero?.secondaryCta || "Why We Wrote These"}</span>
+                  <span className="whitespace-normal break-words text-center">{content?.hero?.secondaryCta || "About SkillScale"}</span>
                 </Link>
               </div>
 
@@ -162,10 +162,10 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
                 {(content?.hero?.bullets && content.hero.bullets.length > 0
                   ? content.hero.bullets
                   : [
-                      'Written by working engineers, not ghostwriters',
-                      'Real code & systems, not just theory',
-                      'Download right after checkout',
-                      'No DRM, just the file',
+                      'Instant download after checkout',
+                      'DRM-free PDF, readable on any device',
+                      'Three parts per series, buy only what you need',
+                      '7-day refund window',
                     ]
                 ).map((bullet, idx) => (
                   <div key={idx} className="flex items-start gap-2 min-w-0 max-w-full">

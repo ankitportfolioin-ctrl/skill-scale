@@ -120,7 +120,7 @@ export function ProductModal({
 
       {/* Modal Container */}
       <div
-        className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl transition-all"
+        className="relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Close */}

@@ -114,7 +114,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
               onClick={() => setAnnouncementIndex((prev) => (prev === 0 ? 1 : 0))}
               aria-label="Previous announcement"
               suppressHydrationWarning
-              className="flex size-6 shrink-0 items-center justify-center rounded text-indigo-300 transition hover:bg-white/10 hover:text-white cursor-pointer"
+              className="flex size-8 sm:size-6 shrink-0 items-center justify-center rounded text-indigo-300 transition hover:bg-white/10 hover:text-white cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
             </button>
@@ -180,7 +180,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
                 onClick={() => setAnnouncementIndex((prev) => (prev === 0 ? 1 : 0))}
                 aria-label="Next announcement"
                 suppressHydrationWarning
-                className="flex size-6 shrink-0 items-center justify-center rounded text-indigo-300 transition hover:bg-white/10 hover:text-white cursor-pointer"
+                className="flex size-8 sm:size-6 shrink-0 items-center justify-center rounded text-indigo-300 transition hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <ChevronRight className="size-3.5" />
               </button>
@@ -405,7 +405,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
             <Button
               type="button"
               variant="ghost"
-              className="relative size-9 sm:size-10 p-0"
+              className="relative size-10 p-0"
               onClick={openCart}
               aria-label={`Open shopping cart with ${cartCount} items`}
             >
@@ -425,7 +425,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="flex size-9 sm:size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden cursor-pointer shrink-0"
+              className="flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden cursor-pointer shrink-0"
             >
               {mobileOpen ? <X className="size-4 sm:size-5" /> : <Menu className="size-4 sm:size-5" />}
             </button>
@@ -436,7 +436,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
         {mobileOpen && (
           <div
             id="mobile-nav"
-            className="border-t border-border bg-background p-4 shadow-xl lg:hidden animate-in fade-in slide-in-from-top-2 duration-200"
+            className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain border-t border-border bg-background p-4 shadow-xl lg:hidden animate-in fade-in slide-in-from-top-2 duration-200"
           >
             <form onSubmit={handleSearchSubmit} className="mb-3 block">
               <label className="relative block">
@@ -468,7 +468,7 @@ export function SiteHeader({ onSearch, initialSearch = '' }: SiteHeaderProps) {
                     href={link.href}
                     prefetch={true}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
+                    className={`flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium transition ${
                       active
                         ? 'bg-primary/10 text-primary font-semibold'
                         : 'text-foreground hover:bg-muted'

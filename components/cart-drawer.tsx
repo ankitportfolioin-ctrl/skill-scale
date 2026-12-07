@@ -51,7 +51,7 @@ export function CartDrawer({ open, items, onClose, onIncrease, onDecrease, onRem
             </span>
             <div>
               <h2 id="cart-title" className="font-heading text-lg font-semibold">Your cart</h2>
-              <p className="text-xs text-muted-foreground">Demo cart · no payment will be taken</p>
+              <p className="text-xs text-muted-foreground">Review your items before checkout</p>
             </div>
           </div>
           <Button autoFocus type="button" size="icon" variant="ghost" onClick={onClose} aria-label="Close cart">

@@ -154,7 +154,7 @@ export function CheckoutModal() {
       aria-labelledby="checkout-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card shadow-2xl">
+      <div className="relative w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card shadow-2xl">
         {/* Header bar */}
         <div className="flex items-center justify-between border-b border-border px-4 py-3.5 sm:px-6 sm:py-4 shrink-0">
           <div className="flex items-center gap-2">

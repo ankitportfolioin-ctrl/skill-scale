@@ -244,7 +244,7 @@ export function AuthModal() {
         if (e.target === e.currentTarget) closeAuth()
       }}
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 shadow-2xl sm:p-8 animate-in zoom-in-95 duration-200">
         {/* Close Button */}
         <button
           id="btn-close-auth-modal"

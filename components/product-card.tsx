@@ -36,28 +36,28 @@ export function ProductCard({
           badge={product.badge}
         />
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-center justify-between gap-3 text-xs">
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:gap-3 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] sm:text-xs">
           <span className="font-semibold uppercase tracking-[0.12em] text-primary">{product.category}</span>
           <span className="text-muted-foreground">{product.format}</span>
         </div>
         <div>
-          <h3 className="font-heading text-lg font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+          <h3 className="font-heading text-sm sm:text-lg font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
             <Link href={`/ebooks/${product.slug}`} className="hover:underline">
               {product.title}
             </Link>
           </h3>
-          <p className="mt-1 text-sm text-muted-foreground">by {product.creator}</p>
+          <p className="mt-1 truncate text-xs sm:text-sm text-muted-foreground">by {product.creator}</p>
         </div>
-        <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">{product.shortDescription}</p>
+        <p className="hidden sm:line-clamp-2 sm:block text-sm leading-6 text-muted-foreground">{product.shortDescription}</p>
         <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm">
           <Star aria-hidden="true" className="size-4 fill-highlight text-highlight" />
           <span className="font-semibold text-foreground">{product.rating}</span>
           <span className="text-muted-foreground">({product.reviews})</span>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t pt-4">
+        <div className="flex flex-col gap-2 border-t pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
           <div className="flex items-baseline gap-2">
-            <span className="font-heading text-xl font-bold text-foreground">
+            <span className="font-heading text-lg sm:text-xl font-bold text-foreground">
               {currency}{product.price}
             </span>
             {product.compareAtPrice && (
@@ -66,10 +66,10 @@ export function ProductCard({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
             <Link
               href={`/ebooks/${product.slug}`}
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-border px-3 text-xs font-semibold text-foreground transition hover:bg-muted hover:text-primary"
+              className="inline-flex h-10 sm:h-9 items-center justify-center rounded-lg border border-border px-3 text-xs font-semibold text-foreground transition hover:bg-muted hover:text-primary"
             >
               Details
             </Link>
@@ -79,7 +79,7 @@ export function ProductCard({
                 e.stopPropagation()
                 onAdd(product)
               }}
-              className="h-9 bg-success px-3 text-xs text-success-foreground hover:bg-success/90"
+              className="h-10 sm:h-9 bg-success px-3 text-xs text-success-foreground hover:bg-success/90"
             >
               <Plus data-icon="inline-start" className="size-3.5 mr-1" />
               Add
