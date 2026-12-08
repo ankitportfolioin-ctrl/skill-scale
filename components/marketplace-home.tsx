@@ -305,6 +305,11 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
                   key={book.id}
                   className="group flex flex-col rounded-xl sm:rounded-2xl border border-border bg-card p-2 sm:p-4 transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg min-w-0"
                 >
+                  {/** Preview entries are intentionally non-purchasable until the files and checkout are tested. */}
+                  {(() => {
+                    const isComingSoon = book.badge === 'Coming Soon'
+                    return (
+                      <>
                   {/* Book Cover - Direct Navigation to Product Detail Page */}
                   <Link
                     href={`/ebooks/${book.slug}`}
@@ -383,15 +388,19 @@ export function MarketplaceHome({ preview = false }: { preview?: boolean }) {
                         <Button
                           type="button"
                           size="sm"
+                          disabled={isComingSoon}
                           onClick={() => addToCart(book)}
-                          className="h-7 sm:h-8 flex-1 sm:flex-initial bg-primary px-2 sm:px-3 text-[11px] sm:text-xs text-primary-foreground hover:bg-primary/90 cursor-pointer"
+                          className="h-7 sm:h-8 flex-1 sm:flex-initial bg-primary px-2 sm:px-3 text-[11px] sm:text-xs text-primary-foreground hover:bg-primary/90 cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
                         >
                           <ShoppingBag className="mr-1 size-3 sm:size-3.5 shrink-0" />
-                          Add
+                          {isComingSoon ? 'Soon' : 'Add'}
                         </Button>
                       </div>
                     </div>
                   </div>
+                      </>
+                    )
+                  })()}
                 </div>
               ))}
             </div>

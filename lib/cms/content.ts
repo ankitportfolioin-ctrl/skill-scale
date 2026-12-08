@@ -224,11 +224,11 @@ export const defaultContent: SiteContent = {
     successText: 'Check your inbox for a free preview bundle of our top three releases.',
   },
   categories: [
-    { id: 'cat-1', name: 'Technical Guides', label: 'Technical Guides', description: 'Deep-dive engineering, architecture, and systems handbooks.' },
-    { id: 'cat-2', name: 'AI & Prompting', label: 'AI & Prompting', description: 'Autonomous agent design, LLM orchestration, and prompt systems.' },
-    { id: 'cat-3', name: 'Design & Tokens', label: 'Design & Tokens', description: 'Design system tokens, typography scales, and UI precision.' },
-    { id: 'cat-4', name: 'Self-Help', label: 'Self-Help', description: 'Focus, deep work rituals, and career strategy for technical minds.' },
-    { id: 'cat-5', name: 'Speculative', label: 'Speculative', description: 'Thought-provoking speculative fiction and techno-philosophies.' },
+    { id: 'cat-1', name: 'AI & Career', label: 'AI & Career', description: 'Practical job-search and career guides for an AI-shaped workplace.' },
+    { id: 'cat-2', name: 'AI & Prompting', label: 'AI & Prompting', description: 'Clear prompting and dependable AI workflows for everyday work.' },
+    { id: 'cat-3', name: 'Data Skills', label: 'Data Skills', description: 'Excel, SQL and AI-assisted analysis for confident decisions.' },
+    { id: 'cat-4', name: 'Freelancing', label: 'Freelancing', description: 'Practical playbooks for building an independent service business from India.' },
+    { id: 'cat-5', name: 'AI for Business', label: 'AI for Business', description: 'Simple, practical ways for small businesses to use AI.' },
   ],
   stats: [
     { id: 'stat-1', value: '42,000+', label: 'E-Books Downloaded' },

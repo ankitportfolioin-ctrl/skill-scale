@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import { type Product } from '@/lib/cms/content'
 import { supabaseRowToProduct, productToSupabaseRow } from '@/lib/supabase/products-service'
+import { LOCAL_PREVIEW_PRODUCTS } from '@/lib/local-catalog'
 
 export const PRODUCTS_COLLECTION = 'products'
 export function generateSlug(title: string): string {
@@ -22,9 +23,9 @@ export async function fetchProductsFromSupabase(): Promise<Product[]> {
   const { data, error } = await supabase.from('products').select('*').order('price', { ascending: false })
   if (error) {
     console.warn('Supabase fetch products notice:', error.message)
-    return []
+    return LOCAL_PREVIEW_PRODUCTS
   }
-  if (!data) return []
+  if (!data || data.length === 0) return LOCAL_PREVIEW_PRODUCTS
   return data.map(supabaseRowToProduct)
 }
 export function subscribeToProducts(onUpdate: (products: Product[]) => void): () => void {
@@ -41,7 +42,7 @@ export async function fetchProductBySlug(slug: string): Promise<Product | null> 
   const clean = generateSlug(slug)
   const { data } = await supabase.from('products').select('*').or(`slug.eq.${clean},id.eq.${slug}`).maybeSingle()
   if (data) return supabaseRowToProduct(data)
-  return null
+  return LOCAL_PREVIEW_PRODUCTS.find((product) => product.slug === clean || product.id === slug) ?? null
 }
 export function subscribeToProductBySlug(slug: string, onUpdate: (product: Product | null) => void): () => void {
   fetchProductBySlug(slug).then(onUpdate)
