@@ -34,16 +34,18 @@ export default async function EbookDetailPage({ params }: PageProps) {
 
   // Query the dedicated /products collection where slug == params.slug
   let initialBook: EbookItem | undefined
+  let productFound = false
   try {
     const product = await fetchProductBySlug(decodedSlug)
     if (product) {
       initialBook = productToEbook(product)
-    } else {
-      notFound()
+      productFound = true
     }
   } catch (err) {
     console.warn('Notice: Server fetch from /products failed, falling back:', err)
   }
+
+  if (!productFound) notFound()
 
   return <EbookDetailInteractiveClient slug={slug} initialBook={initialBook} />
 }
