@@ -18,6 +18,7 @@ const sora = Sora({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://new-project-canvas.vercel.app'),
   title: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
   description: 'Practical DRM-free e-books on building with AI and getting paid for it. Download straight after checkout.',
   generator: 'v0.app',
@@ -26,6 +27,14 @@ export const metadata: Metadata = {
     title: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
     description: 'Practical DRM-free e-books on building with AI and getting paid for it.',
     type: 'website',
+    siteName: 'NextSkills',
+    images: [{ url: '/brand-logo.png', width: 1200, height: 630, alt: 'NextSkills practical e-books' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NextSkills — Practical E-Books on AI, Careers and Freelancing',
+    description: 'Practical DRM-free e-books on building with AI and getting paid for it.',
+    images: ['/brand-logo.png'],
   },
 }
 

@@ -180,14 +180,14 @@ export const defaultContent: SiteContent = {
       'Instant download after checkout',
       'DRM-free PDF, readable on any device',
       'Three parts per series, buy only what you need',
-      '7-day refund window',
+      '7-day refund window for missing, corrupted or incorrect files',
     ],
     featuredProductIds: ['ss-ai-job-hunt-p1', 'ss-prompting-for-work-p1', 'ss-freelancing-india-p1'],
   },
   assurances: [
     { id: 'assure-1', title: '100% DRM-Free', detail: 'Read on Kindle, iPad, Kobo, or Remarkable with zero lock-in.' },
     { id: 'assure-2', title: 'Lifetime Updates', detail: 'Get free edition upgrades and code bugfixes delivered automatically.' },
-    { id: 'assure-3', title: '30-Day Guarantee', detail: 'No-questions-asked refund policy if a title does not meet your standards.' },
+    { id: 'assure-3', title: '7-Day Guarantee', detail: 'Contact us within seven days if a file is missing, corrupted, incorrect or charged twice.' },
     { id: 'assure-4', title: 'Direct Author Royalties', detail: '80%+ proceeds go directly to independent writers and technical creators.' },
   ],
   categorySection: {

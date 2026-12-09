@@ -107,7 +107,7 @@ export function ProductDetailPageClient({ product, currency = '₹', relatedProd
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border bg-card p-4 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="size-4 text-success" />
-              14-day satisfaction guarantee
+              7-day satisfaction guarantee
             </span>
             <span className="inline-flex items-center gap-2">
               <Download className="size-4 text-primary" />
@@ -203,14 +203,20 @@ export function ProductDetailPageClient({ product, currency = '₹', relatedProd
 
           {/* Action Row */}
           <div className="space-y-3 pt-2">
+            {product.badge === 'Coming Soon' && (
+              <div className="rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+                This guide is being prepared for release. It is not available for purchase yet.
+              </div>
+            )}
             {/* Primary Checkout-First CTA */}
             <Button
               type="button"
               onClick={() => openCheckout(product)}
-              className="h-12 w-full gap-2 bg-emerald-600 text-base font-bold text-white shadow-md hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer"
+              disabled={product.badge === 'Coming Soon'}
+              className="h-12 w-full gap-2 bg-emerald-600 text-base font-bold text-white shadow-md hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
             >
               <Zap className="size-5" />
-              Get Instant Access • {currency}{product.price}
+              {product.badge === 'Coming Soon' ? 'Coming Soon' : `Get Instant Access • ${currency}${product.price}`}
             </Button>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -242,6 +248,7 @@ export function ProductDetailPageClient({ product, currency = '₹', relatedProd
                 type="button"
                 variant="outline"
                 onClick={() => handleAddToCart(product, quantity)}
+                disabled={product.badge === 'Coming Soon'}
                 className="h-12 flex-1 gap-2 text-sm font-semibold cursor-pointer border-border hover:bg-muted"
               >
                 {justAdded ? (

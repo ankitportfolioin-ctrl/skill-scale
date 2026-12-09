@@ -83,6 +83,8 @@ export function ProductModal({
 
   if (!isOpen || !product) return null
 
+  const isComingSoon = product.badge === 'Coming Soon'
+
   const handleAdd = () => {
     onAddToCart(product, quantity)
     setJustAdded(true)
@@ -212,7 +214,7 @@ export function ProductModal({
               <div className="flex items-center justify-between rounded-xl bg-muted/60 px-3.5 py-2.5 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="size-4 text-success" />
-                  14-day satisfaction guarantee
+                  7-day satisfaction guarantee
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Download className="size-4 text-primary" />
@@ -291,6 +293,11 @@ export function ProductModal({
 
               {/* Quantity & Actions */}
               <div className="mt-auto space-y-3 pt-2">
+                {isComingSoon && (
+                  <div className="rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+                    This guide is being prepared for release. It is not available for purchase yet.
+                  </div>
+                )}
                 {/* Instant Access direct checkout button */}
                 <Button
                   type="button"
@@ -298,10 +305,11 @@ export function ProductModal({
                     onClose()
                     openCheckout(product)
                   }}
-                  className="h-12 w-full gap-2 bg-emerald-600 text-base font-bold text-white shadow-md hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer"
+                  disabled={isComingSoon}
+                  className="h-12 w-full gap-2 bg-emerald-600 text-base font-bold text-white shadow-md hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
                 >
                   <Zap className="size-5" />
-                  Get Instant Access • {currency}{product.price}
+                  {isComingSoon ? 'Coming Soon' : `Get Instant Access • ${currency}${product.price}`}
                 </Button>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -335,7 +343,8 @@ export function ProductModal({
                     type="button"
                     variant="outline"
                     onClick={handleAdd}
-                    className="h-11 flex-1 gap-2 border-border text-sm font-semibold hover:bg-muted cursor-pointer"
+                    disabled={isComingSoon}
+                    className="h-11 flex-1 gap-2 border-border text-sm font-semibold hover:bg-muted cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
                   >
                     {justAdded ? (
                       <>
@@ -345,7 +354,7 @@ export function ProductModal({
                     ) : (
                       <>
                         <Plus className="size-4" />
-                        Add to Cart • {currency}{product.price * quantity}
+                        {isComingSoon ? 'Coming Soon' : `Add to Cart • ${currency}${product.price * quantity}`}
                       </>
                     )}
                   </Button>

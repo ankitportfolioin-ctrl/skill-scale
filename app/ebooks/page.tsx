@@ -50,6 +50,7 @@ function EbooksContent() {
   const [accountModalOpen, setAccountModalOpen] = useState(false)
 
   const { addToCart, openCart } = useCart()
+  const isComingSoon = (book: EbookItem) => book.badge === 'Coming Soon'
 
   // Dynamic catalog books queried from the dedicated /products collection
   const catalogBooks = useMemo<EbookItem[]>(() => {
@@ -276,11 +277,12 @@ function EbooksContent() {
                           <Button
                             type="button"
                             size="sm"
+                            disabled={isComingSoon(book)}
                             onClick={() => addToCart(book)}
-                            className="h-7 sm:h-8 flex-1 sm:flex-initial bg-primary px-2 sm:px-3 text-[11px] sm:text-xs text-primary-foreground hover:bg-primary/90 cursor-pointer"
+                            className="h-7 sm:h-8 flex-1 sm:flex-initial bg-primary px-2 sm:px-3 text-[11px] sm:text-xs text-primary-foreground hover:bg-primary/90 cursor-pointer disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
                           >
                             <ShoppingBag className="mr-1 size-3 sm:size-3.5 shrink-0" />
-                            Add
+                            {isComingSoon(book) ? 'Soon' : 'Add'}
                           </Button>
                         </div>
                       </div>
