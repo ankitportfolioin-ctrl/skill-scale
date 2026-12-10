@@ -300,10 +300,10 @@ export function SupabaseManager({ content }: { content: SiteContent }) {
         </div>
       </AdminCard>
 
-      {/* Digital File Upload to Supabase Storage */}
+      {/* Public cover asset upload */}
       <AdminCard
-        title="Upload E-Book Files to Supabase Storage"
-        description="Host digital e-book files (PDF, EPUB, ZIP, cover art) on Supabase Storage."
+        title="Upload public cover assets to Supabase Storage"
+        description="Upload cover art only. Paid ebook files must remain in the private ebooks bucket and should be uploaded through the Supabase Storage dashboard."
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -313,7 +313,7 @@ export function SupabaseManager({ content }: { content: SiteContent }) {
               ) : (
                 <UploadCloud className="size-4" />
               )}
-              {isUploading ? 'Uploading file...' : 'Choose E-Book / Guide File to Upload'}
+              {isUploading ? 'Uploading cover...' : 'Choose Cover Image to Upload'}
               <input
                 type="file"
                 className="sr-only"
@@ -322,7 +322,7 @@ export function SupabaseManager({ content }: { content: SiteContent }) {
               />
             </label>
             <p className="text-xs text-muted-foreground">
-              Uploads to Supabase bucket <code className="font-mono">ebooks/files</code>. Generates a permanent CDN download link.
+              Uploads to the public <code className="font-mono">covers/images</code> path. Never upload paid ebook files here.
             </p>
           </div>
 
@@ -351,10 +351,10 @@ export function SupabaseManager({ content }: { content: SiteContent }) {
         </div>
       </AdminCard>
 
-      {/* SQL Setup Migration */}
+      {/* SQL safety guidance */}
       <AdminCard
-        title="Supabase Database &amp; Storage Schema (SQL)"
-        description="Copy and paste this script into your Supabase project's SQL Editor to set up the products table and storage bucket."
+        title="Supabase production safety checks (SQL)"
+        description="Review this safety snippet before using the complete production schema or the analytics migration in the Supabase SQL Editor."
       >
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">

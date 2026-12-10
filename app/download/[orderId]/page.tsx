@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 interface FormatItem {
   format: string
@@ -105,8 +106,9 @@ export default function OrderDownloadPage({
     }
   }
 
-  const handleDownload = (format: string, url: string, title: string) => {
+  const handleDownload = (format: string, url: string, title: string, productId: string) => {
     setDownloadingFormat(`${title}-${format}`)
+    trackAnalyticsEvent({ eventName: 'download_start', productId, orderId, metadata: { format } })
     // Trigger download in a standard direct way
     const link = document.createElement('a')
     link.href = url
@@ -220,7 +222,7 @@ export default function OrderDownloadPage({
                     {book.zipDownloadUrl && (
                       <button
                         type="button"
-                        onClick={() => handleDownload('ZIP', book.zipDownloadUrl, book.title)}
+                        onClick={() => handleDownload('ZIP', book.zipDownloadUrl, book.title, book.id)}
                         disabled={downloadingFormat === `${book.title}-ZIP`}
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition active:scale-[0.98] disabled:opacity-75"
                       >
@@ -271,7 +273,7 @@ export default function OrderDownloadPage({
                           <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
                             <button
                               type="button"
-                              onClick={() => handleDownload(file.format, file.downloadUrl, book.title)}
+                              onClick={() => handleDownload(file.format, file.downloadUrl, book.title, book.id)}
                               disabled={isDownloading}
                               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-4 py-2 text-xs font-bold text-foreground hover:bg-muted hover:border-primary/40 hover:text-primary transition shadow-2xs active:scale-[0.98] disabled:opacity-75"
                             >

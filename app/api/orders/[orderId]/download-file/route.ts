@@ -47,12 +47,24 @@ export async function GET(req: NextRequest, context: { params: Promise<{ orderId
 
     if (error || !data?.signedUrl) {
       console.error(`[download-file] No file at ${storagePath} for paid order ${orderId}:`, error?.message)
+      await adminDb.from('analytics_events').insert({
+        event_name: 'download_failure',
+        order_id: orderId,
+        product_id: bookId,
+        metadata: { format },
+      })
       return NextResponse.json(
         { error: 'This file is not available yet. Your purchase is recorded. Write to ankit.portfolio.in@gmail.com and we will sort it out.' },
         { status: 404 },
       )
     }
 
+    await adminDb.from('analytics_events').insert({
+      event_name: 'download_success',
+      order_id: orderId,
+      product_id: bookId,
+      metadata: { format },
+    })
     return NextResponse.redirect(data.signedUrl, 302)
   } catch (err) {
     console.error('[download-file] Error serving download file:', err)

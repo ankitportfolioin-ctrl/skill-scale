@@ -23,6 +23,7 @@ import { useCart } from '@/lib/cart-context'
 import type { Product } from '@/lib/cms/content'
 import { formatGoogleDriveImageUrl } from '@/lib/cms/drive'
 import { ProductCoverImage } from '@/components/product-cover-image'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 interface Props {
   product: Product
@@ -36,8 +37,17 @@ export function ProductDetailPageClient({ product, currency = '₹', relatedProd
   const [justAdded, setJustAdded] = React.useState(false)
   const [copiedLink, setCopiedLink] = React.useState(false)
 
+  React.useEffect(() => {
+    trackAnalyticsEvent({ eventName: 'product_view', productId: product.id })
+  }, [product.id])
+
   const handleAddToCart = (item: Product, qty: number = 1) => {
     globalAddToCart(item, qty)
+    trackAnalyticsEvent({
+      eventName: 'add_to_cart',
+      productId: item.id,
+      metadata: { quantity: qty },
+    })
     setJustAdded(true)
     setTimeout(() => setJustAdded(false), 2000)
   }

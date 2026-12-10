@@ -69,12 +69,50 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Malformed payload' }, { status: 400 })
   }
 
-  if (event?.event !== 'payment.captured') {
-    // Acknowledge anything we don't handle so Razorpay stops retrying it.
+  const payment = event?.payload?.payment?.entity
+  const refund = event?.payload?.refund?.entity
+  const eventType = String(event?.event || 'unknown')
+  const eventId = req.headers.get('x-razorpay-event-id') || crypto.createHash('sha256').update(raw).digest('hex')
+  const db = getSupabaseAdmin()
+  const eventRecord = {
+    event_id: eventId,
+    event_type: eventType,
+    payment_id: payment?.id || refund?.payment_id || null,
+    order_id: payment?.order_id || refund?.order_id || null,
+    amount: (payment?.amount || refund?.amount) ? Number(payment?.amount || refund?.amount) / 100 : null,
+    currency: payment?.currency || refund?.currency || null,
+    occurred_at: event?.created_at ? new Date(Number(event.created_at) * 1000).toISOString() : null,
+    status: 'received',
+  }
+
+  const { data: existingEvent } = await db
+    .from('razorpay_events')
+    .select('event_id,status')
+    .eq('event_id', eventId)
+    .maybeSingle()
+
+  if (existingEvent?.status === 'processed') {
+    return NextResponse.json({ received: true, handled: true, duplicate: true })
+  }
+
+  if (!existingEvent) {
+    const { error: eventInsertError } = await db.from('razorpay_events').insert(eventRecord)
+    if (eventInsertError && !eventInsertError.message.toLowerCase().includes('duplicate')) {
+      console.error('[razorpay-webhook] Could not record event:', eventInsertError.message)
+      return NextResponse.json({ error: 'Event could not be recorded' }, { status: 500 })
+    }
+  }
+
+  if (eventType === 'payment.refunded') {
+    await db.from('razorpay_events').update({ status: 'processed', processed_at: new Date().toISOString() }).eq('event_id', eventId)
+    return NextResponse.json({ received: true, handled: true, refund: true })
+  }
+
+  if (eventType !== 'payment.captured') {
+    await db.from('razorpay_events').update({ status: 'processed', processed_at: new Date().toISOString() }).eq('event_id', eventId)
     return NextResponse.json({ received: true, handled: false })
   }
 
-  const payment = event?.payload?.payment?.entity
   const rawEmail: string =
     payment?.notes?.email ||
     payment?.email ||
@@ -89,8 +127,6 @@ export async function POST(req: NextRequest) {
     .split(',')
     .map((id) => id.trim())
     .filter(Boolean)
-
-  const db = getSupabaseAdmin()
 
   // If bookIds not in notes, inspect orders table in database for fallback
   if (bookIds.length === 0 && orderId) {
@@ -116,6 +152,7 @@ export async function POST(req: NextRequest) {
       '[razorpay-webhook] payment.captured is missing email or bookIds.',
       { orderId, customerEmail, bookIdsCount: bookIds.length },
     )
+    await db.from('razorpay_events').update({ status: 'failed' }).eq('event_id', eventId)
     return NextResponse.json({ received: true, handled: false })
   }
 
@@ -128,10 +165,12 @@ export async function POST(req: NextRequest) {
     })
   } catch (err) {
     console.error('[razorpay-webhook] Fulfillment failed:', err)
+    await db.from('razorpay_events').update({ status: 'failed' }).eq('event_id', eventId)
     // 500 tells Razorpay to retry. fulfillOrder is idempotent, so a retry is safe.
     return NextResponse.json({ error: 'Fulfillment failed' }, { status: 500 })
   }
 
+  await db.from('razorpay_events').update({ status: 'processed', processed_at: new Date().toISOString() }).eq('event_id', eventId)
   return NextResponse.json({ received: true, handled: true })
 }
 
@@ -484,4 +523,3 @@ function escapeHtml(value: string) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 }
-

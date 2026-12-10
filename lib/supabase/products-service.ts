@@ -281,74 +281,25 @@ export async function uploadEbookFileToSupabase(
  * SQL Schema migration statement for Supabase SQL Editor.
  */
 export function getSupabaseSetupSQL(): string {
-  return `-- ==============================================================================
--- 1. Create the 'products' table for E-books and Guides
--- ==============================================================================
-CREATE TABLE IF NOT EXISTS public.products (
-  id TEXT PRIMARY KEY,
-  slug TEXT NOT NULL UNIQUE,
-  title TEXT NOT NULL,
-  creator TEXT DEFAULT 'NextSkills',
-  category TEXT DEFAULT 'Guides',
-  short_description TEXT DEFAULT '',
-  description TEXT DEFAULT '',
-  price NUMERIC(10,2) NOT NULL DEFAULT 0.00,
-  compare_at_price NUMERIC(10,2),
-  rating NUMERIC(3,2) DEFAULT 5.0,
-  reviews INTEGER DEFAULT 0,
-  sales INTEGER DEFAULT 0,
-  inventory INTEGER,
-  format TEXT DEFAULT 'Digital download',
-  image TEXT DEFAULT '/products/design-system.png',
-  image_alt TEXT DEFAULT '',
-  badge TEXT DEFAULT '',
-  portrait BOOLEAN DEFAULT false,
-  featured BOOLEAN DEFAULT false,
-  published BOOLEAN DEFAULT true,
-  license TEXT DEFAULT 'Personal use',
-  requirements TEXT DEFAULT 'None',
-  features JSONB DEFAULT '[]'::jsonb,
-  file_url TEXT,
-  file_size TEXT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
+  return `-- Use supabase/schema.sql for the complete production schema.
+-- Never make the paid ebooks bucket public.
+-- Never grant anonymous product writes or ebook uploads.
 
--- ==============================================================================
--- 2. Enable Row Level Security (RLS)
--- ==============================================================================
-ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
-
--- Allow public read access to all published e-books & guides
-DROP POLICY IF EXISTS "Public can view published products" ON public.products;
-CREATE POLICY "Public can view published products"
-  ON public.products FOR SELECT
-  USING (true);
-
--- Allow inserting, updating, and deleting products
-DROP POLICY IF EXISTS "Allow product modifications" ON public.products;
-CREATE POLICY "Allow product modifications"
-  ON public.products FOR ALL
-  USING (true)
-  WITH CHECK (true);
-
--- ==============================================================================
--- 3. Create Storage Bucket for E-books & Guides files
--- ==============================================================================
+-- Safe production invariants:
 INSERT INTO storage.buckets (id, name, public)
-VALUES ('ebooks', 'ebooks', true)
-ON CONFLICT (id) DO NOTHING;
+VALUES ('ebooks', 'ebooks', false)
+ON CONFLICT (id) DO UPDATE SET public = false;
 
--- Allow public read access to downloadable files in 'ebooks' bucket
-DROP POLICY IF EXISTS "Public access to ebooks bucket" ON storage.objects;
-CREATE POLICY "Public access to ebooks bucket"
-  ON storage.objects FOR SELECT
-  USING (bucket_id = 'ebooks');
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('covers', 'covers', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
 
--- Allow uploading files to 'ebooks' bucket
-DROP POLICY IF EXISTS "Allow file uploads to ebooks bucket" ON storage.objects;
-CREATE POLICY "Allow file uploads to ebooks bucket"
-  ON storage.objects FOR INSERT
-  WITH CHECK (bucket_id = 'ebooks');
+-- public.products must use the admin-only write policy from supabase/schema.sql.
+-- Paid files must be uploaded to the private ebooks bucket at:
+-- private-ebooks/{bookId}/{bookId}.{zip|pdf|epub|mobi}
+-- Never add a public SELECT policy for bucket_id = 'ebooks'.
+
+-- Analytics and Razorpay event tables are created by:
+-- supabase/migrations/20261209_analytics_and_payment_events.sql
 `
 }

@@ -17,6 +17,7 @@ import {
 import { useCart } from '@/lib/cart-context'
 import { useAuth } from '@/lib/auth-context'
 import { loadRazorpayScript } from '@/lib/razorpay-client'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 export function CheckoutModal() {
   const {
@@ -64,6 +65,10 @@ export function CheckoutModal() {
     }
 
     setSubmitting(true)
+    trackAnalyticsEvent({
+      eventName: 'checkout_start',
+      metadata: { itemCount: items.length, totalAmount },
+    })
 
     try {
       // 1. Create Razorpay order via server API
@@ -86,6 +91,7 @@ export function CheckoutModal() {
 
       // Free titles: nothing to pay, so go straight to the download page.
       if (data.free) {
+        trackAnalyticsEvent({ eventName: 'purchase_completed', orderId: data.orderId, metadata: { totalAmount: 0 } })
         window.location.href = `/download/${encodeURIComponent(data.orderId)}?token=${encodeURIComponent(data.downloadToken || '')}`
         return
       }
@@ -124,6 +130,14 @@ export function CheckoutModal() {
             const verifyData = await verifyRes.json()
 
             const token = verifyData.verified ? verifyData.downloadToken || '' : ''
+            trackAnalyticsEvent({
+              eventName: verifyData.verified ? 'payment_verified' : 'payment_attempt',
+              orderId: response.razorpay_order_id,
+              metadata: { paymentId: response.razorpay_payment_id },
+            })
+            if (verifyData.verified) {
+              trackAnalyticsEvent({ eventName: 'purchase_completed', orderId: response.razorpay_order_id })
+            }
             // Immediate post-payment redirect to instant download screen without login
             window.location.href = `/download/${encodeURIComponent(response.razorpay_order_id)}?token=${encodeURIComponent(token)}`
           } catch (verifyErr) {
@@ -140,6 +154,7 @@ export function CheckoutModal() {
       })
 
       rzp.open()
+      trackAnalyticsEvent({ eventName: 'payment_attempt', orderId: data.orderId, metadata: { amount: data.amount } })
     } catch (err: any) {
       console.error('Checkout error:', err)
       setError(err?.message || 'Checkout failed. Please try again.')

@@ -6,8 +6,9 @@
 
 ---
 
-> **Status:** Phases 0 and 1 are ALREADY APPLIED in this repository. They are documented
-> below so you know what changed and why. Start executing from **Phase 2**.
+> **Status:** The Supabase hardening, analytics, payment-event ledger, refund reconciliation,
+> admin reporting, and payment preflight code are applied in this repository. Keys, dashboard
+> settings, test transactions, and production deployment still require operator action.
 
 ---
 
@@ -280,6 +281,7 @@ Razorpay webhook. Railway also works (`output: 'standalone'` is already set in
 | `RAZORPAY_WEBHOOK_SECRET` | *(fill in Phase 6)* | No |
 | `RESEND_API_KEY` | Resend API key | No |
 | `EMAIL_FROM` | e.g. `orders@yourdomain.com` | No |
+| `NEXT_PUBLIC_APP_URL` | Real HTTPS application origin | Yes, as a URL value |
 
 Start with Razorpay **test-mode** keys (`rzp_test_...`). Switch to live only after Phase 7 passes.
 
@@ -304,7 +306,7 @@ This can only happen **after** you have a live URL.
    ```
    Paste it into Razorpay **and** into Vercel as `RAZORPAY_WEBHOOK_SECRET`. They must match byte
    for byte — your handler HMACs the raw body against it and rejects on mismatch.
-4. **Active Events:** tick `payment.captured` (that's the only event the handler processes).
+4. **Active Events:** tick `payment.captured` and `payment.refunded`.
 5. Save, then **redeploy on Vercel** so the new env var is picked up. Vercel does not apply env
    changes to an already-built deployment.
 
@@ -327,10 +329,34 @@ Run this in test mode before touching live keys. Each step must pass before the 
 8. **Negative test:** sign in as a second, different user and call the download endpoint with the
    first user's `purchaseId`. Expect `404 Purchase not found` — that proves the
    `.eq('user_id', user.id)` ownership filter is holding.
+9. **Admin preflight:** open Admin → Overview and confirm required server configuration is present.
+   This check shows only booleans and safe format status. It never displays secret values.
+10. **Admin funnel:** confirm product views, add-to-cart, checkout, payment, and download event
+    counts appear without exposing customer email addresses.
+11. **Duplicate webhook:** replay the same captured event and confirm the event ledger marks it
+    as a duplicate and purchase rows do not multiply.
+12. **Refund webhook:** send a signed `payment.refunded` event and confirm the refund amount,
+    payment ID, order ID, and currency are recorded in `public.razorpay_events`.
+13. **Failure cases:** test a failed payment, cancelled checkout, missing ebook file, unknown
+    product ID, and preview/Coming Soon product. None should create a fulfilled purchase.
 
-Only after all eight pass: swap `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` to live keys, create a
+Only after all thirteen pass: swap `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` to live keys, create a
 **separate live-mode webhook** in Razorpay with its own secret, update
 `RAZORPAY_WEBHOOK_SECRET`, and redeploy.
+
+### Payment readiness API
+
+Authorized administrators can call `GET /api/admin/payment-preflight` from the admin session.
+It reports whether Supabase, Razorpay, Resend, and application URL variables are present. It
+does not return values, partial secrets, or customer data. A missing `RESEND_API_KEY` or
+`EMAIL_FROM` does not block payment fulfillment, but it disables backup delivery emails.
+
+### Reporting definitions
+
+The admin Overview uses completed orders for gross revenue and fulfilled purchase rows for units
+sold and product rankings. Refund totals come from recorded `payment.refunded` Razorpay events.
+Funnel counts come from privacy-minimized application events and are directional because browser
+events can be repeated. The editable `products.sales` field is not used for financial reporting.
 
 ---
 
