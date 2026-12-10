@@ -12,6 +12,7 @@ import { exportCmsContent, importCmsContent, publishDraft, resetCms, restoreRevi
 import { cloneContent, defaultContent, validateContent, type SiteContent } from '@/lib/cms/content'
 import { useAuth } from '@/lib/auth-context'
 import { supabase } from '@/lib/supabase'
+import { AuthModal } from '@/components/auth/auth-modal'
 import { AdminAuth } from './admin-auth'
 import { AdminCard, Field, inputClassName } from './admin-fields'
 import { CollectionsEditor, FooterSettingsEditor, HomepageEditor } from './content-editors'
@@ -334,5 +335,5 @@ function WorkspaceSettings({ onExport, onImport, onReset }: { onExport: () => vo
 }
 
 export function AdminPage() {
-  return <AdminAuth><AdminShell /></AdminAuth>
+  return <><AuthModal /><AdminAuth><AdminShell /></AdminAuth></>
 }
