@@ -25,6 +25,12 @@ import {
 import { useAuth, AccountTab } from '@/lib/auth-context'
 import { supabase } from '@/lib/supabase'
 
+function formatAccountDate(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date)
+}
+
 export function AccountDashboardModal() {
   const {
     user,
@@ -89,7 +95,7 @@ export function AccountDashboardModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="account-dashboard-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 md:p-6"
     >
       {/* Backdrop */}
       <div
@@ -101,10 +107,10 @@ export function AccountDashboardModal() {
       {/* Modal Container */}
       <div
         id="account-dashboard-dialog-card"
-        className="relative flex flex-col w-full max-w-3xl max-h-[90dvh] rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="relative flex h-[100dvh] w-full max-w-none flex-col overflow-hidden rounded-none border border-slate-200 bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-200 sm:h-auto sm:max-h-[90dvh] sm:max-w-3xl sm:rounded-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 sm:px-6 sm:py-4 bg-slate-50/70">
+        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-xl bg-[#312E81] text-white font-bold text-sm sm:text-base uppercase shadow-xs">
               {user.name ? user.name.charAt(0) : 'U'}
@@ -154,7 +160,7 @@ export function AccountDashboardModal() {
                 id={`tab-${tab.id}`}
                 type="button"
                 onClick={() => openAccountDashboard(tab.id)}
-                className={`flex items-center gap-1.5 sm:gap-2 py-2.5 px-2.5 sm:py-3 sm:px-3 text-xs sm:text-sm font-semibold border-b-2 transition whitespace-nowrap cursor-pointer ${
+                className={`flex min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2.5 text-xs font-semibold transition cursor-pointer sm:gap-2 sm:px-3 sm:py-3 sm:text-sm ${
                   isActive
                     ? 'border-[#312E81] text-[#312E81]'
                     : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
@@ -178,28 +184,28 @@ export function AccountDashboardModal() {
         </div>
 
         {/* Tab Contents */}
-        <div className="flex-1 overflow-y-auto p-6 bg-slate-50/40">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50/40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6">
           {/* 1. My Account Tab */}
           {activeAccountTab === 'account' && (
             <div className="space-y-6">
               {/* Promo code reminder */}
               {/* Profile Details Card */}
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
+              <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Profile Information
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
                   <div>
                     <label className="text-slate-400 block mb-1">Full Name</label>
-                    <p className="font-semibold text-slate-800 text-sm">{user.name}</p>
+                    <p className="break-words text-sm font-semibold text-slate-800">{user.name}</p>
                   </div>
                   <div>
                     <label className="text-slate-400 block mb-1">Email Address</label>
-                    <p className="font-semibold text-slate-800 text-sm">{user.email}</p>
+                    <p className="break-words text-sm font-semibold text-slate-800">{user.email}</p>
                   </div>
                   <div>
                     <label className="text-slate-400 block mb-1">Account Created</label>
-                    <p className="font-medium text-slate-700">{user.joinedAt}</p>
+                    <p className="break-words font-medium text-slate-700">{formatAccountDate(user.joinedAt)}</p>
                   </div>
                   <div>
                     <label className="text-slate-400 block mb-1">Authentication Method</label>
